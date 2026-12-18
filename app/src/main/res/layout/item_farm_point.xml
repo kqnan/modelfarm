@@ -39,7 +39,7 @@
                     android:id="@+id/tv_point_name"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="农场点名称"
+                    android:text="—"
                     android:textSize="16sp"
                     android:textStyle="bold" />
 
@@ -47,7 +47,7 @@
                     android:id="@+id/tv_point_area"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="面积"
+                    android:text="—"
                     android:textSize="14sp"
                     android:textColor="#666666"
                     android:layout_marginTop="2dp" />
@@ -73,7 +73,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="种植作物"
+                android:text="—"
                 android:textSize="12sp"
                 android:textColor="#4CAF50" />
 
@@ -82,7 +82,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="建成时间"
+                android:text="—"
                 android:textSize="12sp"
                 android:textColor="#666666" />
 

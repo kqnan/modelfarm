@@ -30,7 +30,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="北方一号农场"
+                android:text="—"
                 android:textSize="16sp"
                 android:textStyle="bold"
                 android:textColor="#1B5E20"/>
@@ -39,7 +39,7 @@
                 android:id="@+id/tvLevel"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="高"
+                android:text="—"
                 android:textSize="12sp"
                 android:textColor="#F44336"
                 android:background="@drawable/bg_level_high"
@@ -56,7 +56,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:text="设备离线，请及时处理"
+            android:text="—"
             android:textSize="14sp"
             android:textColor="#333333"
             android:lineSpacingMultiplier="1.2"/>
@@ -67,7 +67,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:text="2小时前"
+            android:text="—"
             android:textSize="12sp"
             android:textColor="#999999"/>
 

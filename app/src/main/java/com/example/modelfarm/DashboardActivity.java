@@ -82,8 +82,7 @@ public class DashboardActivity extends AppCompatActivity {
         initPreferences();
         initBottomNavigation();
         setupClickListeners();
-        updateRealTimeData();
-        startDataUpdate();
+        PageData.dashboard(this);
         checkFirstVisit();
     }
 
@@ -221,73 +220,4 @@ public class DashboardActivity extends AppCompatActivity {
     }
 
 
-    /**
-     * 更新实时数据
-     */
-    private void updateRealTimeData() {
-        tvTemperature.setText("22°C");
-        tvHumidity.setText("68%");
-        tvWelcome.setText("欢迎使用智慧养殖系统");
-        enterpriseApi.getEnterpriseStats().enqueue(new Callback<ApiResponse<EnterpriseStats>>() {
-            @Override
-            public void onResponse(Call<ApiResponse<EnterpriseStats>> call, Response<ApiResponse<EnterpriseStats>> response) {
-                if (response.isSuccessful() && response.body() != null && response.body().getCode() == 200) {
-                    EnterpriseStats stats = response.body().getData();
-                    tvFarmCount.setText(stats.getFarmCount() + "个养殖场");
-                    tvDeviceCount.setText(stats.getDeviceCount() + "台设备");
-                    tvAlertCount.setText(stats.getFaultDeviceCount() + "个预警");
-                } else {
-                    setDefaultStats();
-                }
-            }
-            @Override
-            public void onFailure(Call<ApiResponse<EnterpriseStats>> call, Throwable t) {
-                setDefaultStats();
-            }
-
-            private void setDefaultStats() {
-                tvFarmCount.setText("3个养殖场");
-                tvDeviceCount.setText("15台设备");
-                tvAlertCount.setText("2个预警");
-            }
-        });
-    }
-
-    /**
-     * 启动数据更新
-     */
-    private void startDataUpdate() {
-        dataUpdateRunnable = new Runnable() {
-            @Override
-            public void run() {
-                updateRealTimeData();
-                // 每30秒更新一次数据
-                dataUpdateHandler.postDelayed(this, 30000);
-            }
-        };
-        dataUpdateHandler.post(dataUpdateRunnable);
-    }
-
-    /**
-     * 显示即将推出功能提示
-     */
-    private void showComingSoon(String featureName) {
-        Toast.makeText(this, featureName + "即将推出，敬请期待！", Toast.LENGTH_SHORT).show();
-    }
-
-    @Override
-    protected void onDestroy() {
-        super.onDestroy();
-        // 停止数据更新
-        if (dataUpdateHandler != null && dataUpdateRunnable != null) {
-            dataUpdateHandler.removeCallbacks(dataUpdateRunnable);
-        }
-    }
-
-    @Override
-    protected void onResume() {
-        super.onResume();
-        // 页面恢复时更新数据
-        updateRealTimeData();
-    }
-}
+ }

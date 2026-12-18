@@ -41,6 +41,9 @@
             android:textColor="#4CAF50"
             android:gravity="center"/>
 
+        <Button android:id="@+id/openMonitor" android:layout_width="match_parent"
+            android:layout_height="52dp" android:layout_marginTop="12dp"
+            android:text="鸡舍监控" android:textColor="#FFFFFF" android:backgroundTint="#116558" />
         <!-- 建筑图标（未加入企业时显示） -->
         <ImageView
             android:id="@+id/ivBuilding"

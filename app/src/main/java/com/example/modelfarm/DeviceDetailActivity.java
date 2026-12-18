@@ -98,7 +98,7 @@ public class DeviceDetailActivity extends AppCompatActivity {
         } else {
             // 回退到传参展示
             tvTitle.setText(deviceName != null ? deviceName : "设备详情");
-            tvDeviceType.setText(deviceType != null ? deviceType : "传感器");
+            tvDeviceType.setText(deviceType != null ? deviceType : "—");
             tvInstallLocation.setText("-");
             tvDeviceStatus.setText(deviceStatus != null ? deviceStatus : "-");
             tvLastMaintenance.setText("-");
@@ -116,7 +116,7 @@ public class DeviceDetailActivity extends AppCompatActivity {
                     tvDeviceType.setText(d.getTypeText());
                     tvInstallLocation.setText(d.getProperties() != null && d.getProperties().get("location") != null ? String.valueOf(d.getProperties().get("location")) : "-");
                     tvDeviceStatus.setText(d.getStatusText());
-                    tvLastMaintenance.setText(d.getUpdatedAt());
+                    tvLastMaintenance.setText(d.getProperties()!=null && d.getProperties().get("lastMaintenance")!=null ? String.valueOf(d.getProperties().get("lastMaintenance")) : "—");
                     if (tvPushName != null) tvPushName.setText(d.getPushName()!=null?d.getPushName():"-");
                     if (tvMac != null) tvMac.setText(d.getMac());
                     if (tvUrl != null) tvUrl.setText(d.getUrl()!=null?d.getUrl():"-");
@@ -200,9 +200,7 @@ public class DeviceDetailActivity extends AppCompatActivity {
                 .setTitle("确认删除设备？")
                 .setMessage("删除后数据将无法恢复，请谨慎操作。")
                 .setPositiveButton("删除", (dialog, which) -> {
-                    // 执行删除操作
-                    Toast.makeText(this, "设备已删除", Toast.LENGTH_SHORT).show();
-                    finish();
+                    PageData.deleteConfirmed(this,deviceId);
                 })
                 .setNegativeButton("取消", null)
                 .show();

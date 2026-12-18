@@ -68,7 +68,7 @@ public class DeviceManagementActivity extends AppCompatActivity {
         setupRecyclerView();
         setupClickListeners();
         initBottomNavigation();
-        loadDeviceData();
+
     }
 
     /**
@@ -153,6 +153,9 @@ public class DeviceManagementActivity extends AppCompatActivity {
             }
 
             @Override
+            public boolean canDelete() { return true; }
+
+            @Override
             public void onDeviceDelete(Device device) {
                 showDeleteDeviceDialog(device);
             }
@@ -162,19 +165,8 @@ public class DeviceManagementActivity extends AppCompatActivity {
     }
 
     private void openLiveStream(Device device) {
-        String pushName = device.getPushName();
-        if (TextUtils.isEmpty(pushName)) {
-            Toast.makeText(this, "该摄像头缺少推流名称，无法打开直播", Toast.LENGTH_LONG).show();
-            return;
-        }
-
         Intent intent = new Intent(this, LiveStreamActivity.class);
         intent.putExtra("device_id", device.getId());
-        intent.putExtra("device_name", device.getName());
-        intent.putExtra("push_name", pushName);
-        if (!TextUtils.isEmpty(device.getUrl())) {
-            intent.putExtra("stream_url", device.getUrl());
-        }
         startActivity(intent);
     }
 
@@ -202,46 +194,33 @@ public class DeviceManagementActivity extends AppCompatActivity {
         }
     }
 
+    private kotlinx.coroutines.Job loading;
     private void loadDeviceData() {
-        deviceApi.getDeviceList(1, 100, null, null, null, null).enqueue(new retrofit2.Callback<com.example.modelfarm.network.models.ApiResponse<com.example.modelfarm.network.models.PageResponse<Device>>>() {
-            @Override
-            public void onResponse(retrofit2.Call<com.example.modelfarm.network.models.ApiResponse<com.example.modelfarm.network.models.PageResponse<Device>>> call, retrofit2.Response<com.example.modelfarm.network.models.ApiResponse<com.example.modelfarm.network.models.PageResponse<Device>>> response) {
-                runOnUiThread(() -> {
-                    deviceList.clear();
-                    if (response.isSuccessful() && response.body() != null && response.body().getCode() == 200) {
-                        List<Device> apiList = response.body().getData().getRecords();
-                        deviceList.addAll(apiList);
-                    } else {
-                        Toast.makeText(DeviceManagementActivity.this, "获取设备数据失败: " + (response.body()!=null?response.body().getMessage():"接口异常"), Toast.LENGTH_LONG).show();
-                    }
-                    deviceAdapter.notifyDataSetChanged();
-                    updateDeviceStatistics();
-                });
+        if (loading!=null) loading.cancel(null);
+        loading=PageData.devices(this, devices -> {
+            deviceList.clear();
+            if (devices!=null) {
+                deviceList.addAll(devices);
+                updateDeviceStatistics();
+            } else {
+                tvTotalDevices.setText("—");
+                tvOnlineDevices.setText("—");
+                tvOfflineDevices.setText("—");
+                Toast.makeText(this,"设备读取失败，请稍后重试",Toast.LENGTH_SHORT).show();
             }
-            @Override
-            public void onFailure(retrofit2.Call<com.example.modelfarm.network.models.ApiResponse<com.example.modelfarm.network.models.PageResponse<Device>>> call, Throwable t) {
-                runOnUiThread(() -> {
-                    Toast.makeText(DeviceManagementActivity.this, "获取设备数据失败: 网络异常", Toast.LENGTH_LONG).show();
-                    deviceList.clear();
-                    deviceAdapter.notifyDataSetChanged();
-                    updateDeviceStatistics();
-                });
-            }
+            deviceAdapter.notifyDataSetChanged();
         });
     }
-    
-    /**
-     * 更新设备统计信息
-     */
+
     private void updateDeviceStatistics() {
         int total = deviceList.size();
         int online = 0;
         int offline = 0;
 
         for (Device device : deviceList) {
-            if ("在线".equals(device.getStatus())) {
+            if (device.getStatus() == 1) {
                 online++;
-            } else {
+            } else if (device.getStatus()==2) {
                 offline++;
             }
         }

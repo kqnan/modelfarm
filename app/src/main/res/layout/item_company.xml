@@ -40,7 +40,7 @@
                 android:id="@+id/tvCompanyName"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="绿农生态科技股份有限公司"
+                android:text="—"
                 android:textSize="16sp"
                 android:textStyle="bold"
                 android:textColor="#1B5E20"/>
@@ -50,7 +50,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:text="已加入"
+                android:text="—"
                 android:textSize="14sp"
                 android:textColor="#4CAF50"/>
 

@@ -73,7 +73,7 @@
                             android:id="@+id/tv_temperature_value"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="25.5°C"
+                            android:text="—"
                             android:textSize="20sp"
                             android:textStyle="bold"
                             android:textColor="#FF5722"
@@ -83,7 +83,7 @@
                             android:id="@+id/tv_temperature_status"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="正常"
+                            android:text="—"
                             android:textSize="12sp"
                             android:textColor="#4CAF50"
                             android:layout_marginTop="2dp" />
@@ -115,7 +115,7 @@
                             android:id="@+id/tv_humidity_value"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="65%"
+                            android:text="—"
                             android:textSize="20sp"
                             android:textStyle="bold"
                             android:textColor="#2196F3"
@@ -125,7 +125,7 @@
                             android:id="@+id/tv_humidity_status"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="正常"
+                            android:text="—"
                             android:textSize="12sp"
                             android:textColor="#4CAF50"
                             android:layout_marginTop="2dp" />
@@ -165,7 +165,7 @@
                             android:id="@+id/tv_light_value"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="800 lux"
+                            android:text="—"
                             android:textSize="20sp"
                             android:textStyle="bold"
                             android:textColor="#FFC107"
@@ -175,7 +175,7 @@
                             android:id="@+id/tv_light_status"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="正常"
+                            android:text="—"
                             android:textSize="12sp"
                             android:textColor="#4CAF50"
                             android:layout_marginTop="2dp" />
@@ -207,7 +207,7 @@
                             android:id="@+id/tv_air_quality_value"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="良好"
+                            android:text="—"
                             android:textSize="20sp"
                             android:textStyle="bold"
                             android:textColor="#4CAF50"
@@ -217,7 +217,7 @@
                             android:id="@+id/tv_air_quality_status"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="正常"
+                            android:text="—"
                             android:textSize="12sp"
                             android:textColor="#4CAF50"
                             android:layout_marginTop="2dp" />
@@ -254,7 +254,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="200dp"
-                    android:text="图表区域\n(可集成Chart库)"
+                    android:id="@+id/environment_monitoring_field_1" android:text="—"
                     android:textSize="16sp"
                     android:gravity="center"
                     android:background="#F0F0F0"
@@ -312,14 +312,14 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="温度异常"
+                                android:id="@+id/environment_monitoring_field_2" android:text="—"
                                 android:textSize="14sp"
                                 android:textStyle="bold" />
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="2024-01-15 14:30"
+                                android:id="@+id/environment_monitoring_field_3" android:text="—"
                                 android:textSize="12sp"
                                 android:textColor="#666666" />
 
@@ -328,7 +328,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="已处理"
+                            android:id="@+id/environment_monitoring_field_4" android:text="—"
                             android:textSize="12sp"
                             android:textColor="#4CAF50" />
 
@@ -357,14 +357,14 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="湿度偏低"
+                                android:id="@+id/environment_monitoring_field_5" android:text="—"
                                 android:textSize="14sp"
                                 android:textStyle="bold" />
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="2024-01-15 10:15"
+                                android:id="@+id/environment_monitoring_field_6" android:text="—"
                                 android:textSize="12sp"
                                 android:textColor="#666666" />
 
@@ -373,7 +373,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="已处理"
+                            android:id="@+id/environment_monitoring_field_7" android:text="—"
                             android:textSize="12sp"
                             android:textColor="#4CAF50" />
 

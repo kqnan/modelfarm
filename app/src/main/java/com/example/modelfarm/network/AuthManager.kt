@@ -31,6 +31,11 @@ class AuthManager private constructor(context: Context) {
     
     private val prefs: SharedPreferences = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
     
+    init {
+        context.getSharedPreferences("SmartFarmPrefs", Context.MODE_PRIVATE)
+            .edit().remove("auth_token").remove("current_user_id").remove("enterprise_id").apply()
+    }
+
     /**
      * 保存登录信息
      */

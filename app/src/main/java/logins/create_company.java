@@ -60,13 +60,7 @@ public class create_company extends AppCompatActivity {
                     return;
                 }
 
-                // 模拟创建企业成功
-                Toast.makeText(create_company.this, "企业创建成功", Toast.LENGTH_SHORT).show();
-                
-                // 跳转到主控制台
-                Intent intent = new Intent(create_company.this, DashboardActivity.class);
-                startActivity(intent);
-                finish();
+                com.example.modelfarm.PageData.create(create_company.this,btnCreate,companyName,companyAddress,contactPerson,contactPhone);
             }
         });
 

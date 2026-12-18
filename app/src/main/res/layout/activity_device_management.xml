@@ -47,7 +47,7 @@
                         android:id="@+id/tv_total_devices"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="12"
+                        android:text="—"
                         android:textSize="24sp"
                         android:textStyle="bold"
                         android:textColor="#4CAF50" />
@@ -73,7 +73,7 @@
                         android:id="@+id/tv_online_devices"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="10"
+                        android:text="—"
                         android:textSize="24sp"
                         android:textStyle="bold"
                         android:textColor="#2196F3" />
@@ -99,7 +99,7 @@
                         android:id="@+id/tv_offline_devices"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="2"
+                        android:text="—"
                         android:textSize="24sp"
                         android:textStyle="bold"
                         android:textColor="#F44336" />

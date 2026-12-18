@@ -49,9 +49,7 @@ data class Notification(
      * 获取时间差显示
      */
     fun getTimeAgo(): String {
-        // 这里可以实现时间差计算逻辑
-        // 暂时返回简单的时间显示
-        return "刚刚"
+        return createdAt?.replace('T',' ')?.take(19) ?: "—"
     }
 }
 

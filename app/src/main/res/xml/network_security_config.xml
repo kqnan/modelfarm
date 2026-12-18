@@ -2,5 +2,7 @@
 <network-security-config>
     <domain-config cleartextTrafficPermitted="true">
         <domain includeSubdomains="true">124.71.97.178</domain>
+        <domain>1.95.8.122</domain>
+        <domain>192.168.110.132</domain>
     </domain-config>
 </network-security-config>

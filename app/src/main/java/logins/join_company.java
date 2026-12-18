@@ -48,18 +48,12 @@ public class join_company extends AppCompatActivity {
                 String companyCode = etCompanyCode.getText().toString().trim();
                 String inviteCode = etInviteCode.getText().toString().trim();
 
-                if (companyCode.isEmpty() || inviteCode.isEmpty()) {
+                if (inviteCode.isEmpty()) {
                     Toast.makeText(join_company.this, "请填写完整信息", Toast.LENGTH_SHORT).show();
                     return;
                 }
 
-                // 模拟加入企业成功
-                Toast.makeText(join_company.this, "成功加入企业", Toast.LENGTH_SHORT).show();
-                
-                // 跳转到主控制台
-                Intent intent = new Intent(join_company.this, DashboardActivity.class);
-                startActivity(intent);
-                finish();
+                com.example.modelfarm.PageData.join(join_company.this,btnJoin,inviteCode);
             }
         });
 

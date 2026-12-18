@@ -24,6 +24,7 @@ public class DeviceAdapter extends RecyclerView.Adapter<DeviceAdapter.DeviceView
 
     public interface OnDeviceClickListener {
         void onDeviceClick(Device device);
+        default boolean canDelete() { return false; }
         void onDeviceDelete(Device device);
     }
 
@@ -93,6 +94,7 @@ public class DeviceAdapter extends RecyclerView.Adapter<DeviceAdapter.DeviceView
             });
 
             // 设置删除按钮监听器
+            btnDelete.setVisibility(listener!=null && listener.canDelete() ? View.VISIBLE : View.INVISIBLE);
             btnDelete.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {

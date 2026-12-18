@@ -89,7 +89,10 @@ public class farm_point_detail extends AppCompatActivity {
         deviceAdapter = new DeviceAdapter(deviceList, new DeviceAdapter.OnDeviceClickListener() {
             @Override
             public void onDeviceClick(Device device) {
-                Toast.makeText(farm_point_detail.this, "点击了设备: " + device.getName(), Toast.LENGTH_SHORT).show();
+                Intent details = new Intent(farm_point_detail.this,device.getType()==1 ?
+                    com.example.modelfarm.LiveStreamActivity.class : com.example.modelfarm.DeviceDetailActivity.class);
+                details.putExtra("device_id", device.getId());
+                startActivity(details);
             }
 
             @Override
@@ -116,7 +119,7 @@ public class farm_point_detail extends AppCompatActivity {
                         com.example.modelfarm.network.models.FarmSite s = response.body().getData();
                         tvPointName.setText(s.getName());
                         tvArea.setText("容量：" + (s.getProperties()!=null && s.getProperties().get("capacity")!=null ? String.valueOf(s.getProperties().get("capacity")) : "-"));
-                        tvCrop.setText("类型：" + (s.getProperties()!=null && s.getProperties().get("type")!=null ? String.valueOf(s.getProperties().get("type")) : "-"));
+                        tvCrop.setText("存栏：" + (s.getSum()==null?"—":s.getSum()));
                         tvTime.setText("创建时间：" + s.getCreatedAt());
                     }
                 }
@@ -143,6 +146,7 @@ public class farm_point_detail extends AppCompatActivity {
                     deviceList.clear();
                     if (response.isSuccessful() && response.body()!=null && response.body().getCode()==200 && response.body().getData()!=null) {
                         deviceList.addAll(response.body().getData());
+                    } else { onFailure(call,new IllegalStateException()); return;
                     }
                     deviceAdapter.notifyDataSetChanged();
                     updateStats();
@@ -150,7 +154,9 @@ public class farm_point_detail extends AppCompatActivity {
                 @Override
                 public void onFailure(Call<ApiResponse<java.util.List<Device>>> call, Throwable t) {
                     deviceAdapter.notifyDataSetChanged();
-                    updateStats();
+                    tvTotalDevices.setText("—");
+                    tvOnlineDevices.setText("—");
+                    tvOfflineDevices.setText("—");
                 }
             });
         }
@@ -161,7 +167,7 @@ public class farm_point_detail extends AppCompatActivity {
         int online = 0;
         int offline = 0;
         for (Device device : deviceList) {
-            if ("在线".equals(device.getStatusText())) online++; else offline++;
+            if ("在线".equals(device.getStatusText())) online++; else if(device.getStatus()==2) offline++;
         }
         tvTotalDevices.setText(String.valueOf(total));
         tvOnlineDevices.setText(String.valueOf(online));

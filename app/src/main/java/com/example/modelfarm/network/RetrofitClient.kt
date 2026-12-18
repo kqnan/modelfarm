@@ -20,7 +20,7 @@ object RetrofitClient {
     fun getClient(context: Context): Retrofit {
         return INSTANCE ?: synchronized(this) {
             val logging = HttpLoggingInterceptor().apply {
-                level = HttpLoggingInterceptor.Level.BODY
+                level = HttpLoggingInterceptor.Level.NONE
             }
 
             val httpClient = OkHttpClient.Builder()

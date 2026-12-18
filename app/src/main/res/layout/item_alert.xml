@@ -32,7 +32,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="报警标题"
+                android:text="—"
                 android:textSize="14sp"
                 android:textStyle="bold"
                 android:layout_marginStart="8dp" />
@@ -41,7 +41,7 @@
                 android:id="@+id/tv_alert_level"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="HIGH"
+                android:text="—"
                 android:textSize="10sp"
                 android:textStyle="bold"
                 android:background="#FFE0E0"
@@ -54,7 +54,7 @@
             android:id="@+id/tv_alert_message"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="报警详细信息"
+            android:text="—"
             android:textSize="12sp"
             android:textColor="#666666"
             android:layout_marginTop="4dp" />
@@ -63,7 +63,7 @@
             android:id="@+id/tv_alert_time"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="2024-01-15 14:30"
+            android:text="—"
             android:textSize="10sp"
             android:textColor="#999999"
             android:layout_marginTop="4dp" />

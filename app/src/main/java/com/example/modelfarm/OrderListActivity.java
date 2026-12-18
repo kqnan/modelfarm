@@ -52,7 +52,7 @@ public class OrderListActivity extends AppCompatActivity {
         setupRecyclerView();
         setupClicks();
         initBottomNavigation();
-        loadOrders();
+
     }
 
     private void initViews() {
@@ -127,15 +127,17 @@ public class OrderListActivity extends AppCompatActivity {
             @Override
             public void onResponse(Call<ApiResponse<List<Order>>> call, Response<ApiResponse<List<Order>>> response) {
                 if (response.isSuccessful() && response.body()!=null && response.body().getCode()==200 && response.body().getData()!=null) {
+                    tvEmptyState.setText("暂无工单");
                     orderList.clear();
                     orderList.addAll(response.body().getData());
                     adapter.notifyDataSetChanged();
-                }
+                } else { tvEmptyState.setText("工单读取失败"); }
                 updateEmptyState();
             }
 
             @Override
             public void onFailure(Call<ApiResponse<List<Order>>> call, Throwable t) {
+                tvEmptyState.setText("工单读取失败");
                 updateEmptyState();
             }
         });

@@ -64,9 +64,9 @@ public class FarmPointAdapter extends RecyclerView.Adapter<FarmPointAdapter.Farm
 
         public void bind(farm_detail.FarmPoint point) {
             tvPointName.setText(point.getName());
-            tvPointArea.setText("面积：" + point.getArea());
-            tvPointCrop.setText("种植作物：" + point.getCrop());
-            tvPointTime.setText("建成时间：" + point.getBuildTime());
+            tvPointArea.setText("存栏：" + point.getArea());
+            tvPointCrop.setText("容量：" + point.getCrop());
+            tvPointTime.setText("创建时间：" + point.getBuildTime());
 
             cardPoint.setOnClickListener(new View.OnClickListener() {
                 @Override

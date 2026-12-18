@@ -82,6 +82,7 @@ public class farm_detail extends AppCompatActivity {
             public void onPointClick(FarmPoint point) {
                 // 点击农场点，跳转到农场点详情
                 Intent intent = new Intent(farm_detail.this, farm_point_detail.class);
+                intent.putExtra("farm_site_id", point.id);
                 intent.putExtra("point_name", point.getName());
                 intent.putExtra("point_area", point.getArea());
                 intent.putExtra("point_crop", point.getCrop());
@@ -106,8 +107,8 @@ public class farm_detail extends AppCompatActivity {
         if (farmId <= 0) {
             pointList.clear();
             pointAdapter.notifyDataSetChanged();
-            tvPointCount.setText("0");
-            tvDeviceCount.setText("0");
+            tvPointCount.setText("—");
+            tvDeviceCount.setText("—");
             return;
         }
         FarmApiService api = RetrofitClient.create(this, FarmApiService.class);
@@ -119,19 +120,19 @@ public class farm_detail extends AppCompatActivity {
                     for (FarmSite s: response.body().getData()) {
                         String area = s.getProperties()!=null && s.getProperties().get("capacity")!=null ? String.valueOf(s.getProperties().get("capacity")) : "-";
                         String crop = s.getProperties()!=null && s.getProperties().get("type")!=null ? String.valueOf(s.getProperties().get("type")) : "-";
-                        pointList.add(new FarmPoint(s.getName(), area, crop, s.getCreatedAt()));
+                        pointList.add(new FarmPoint(s.getId(),s.getName(), s.getSum()==null?"—":String.valueOf(s.getSum()), area, s.getCreatedAt()));
                     }
-                }
+                } else { onFailure(call, new IllegalStateException()); return; }
                 pointAdapter.notifyDataSetChanged();
                 tvPointCount.setText(String.valueOf(pointList.size()));
-                tvDeviceCount.setText("-");
+                com.example.modelfarm.PageData.farmDevices(farm_detail.this,response.body().getData());
             }
             @Override
             public void onFailure(Call<ApiResponse<java.util.List<FarmSite>>> call, Throwable t) {
                 pointList.clear();
                 pointAdapter.notifyDataSetChanged();
-                tvPointCount.setText("0");
-                tvDeviceCount.setText("0");
+                tvPointCount.setText("—");
+                tvDeviceCount.setText("—");
             }
         });
     }
@@ -143,8 +144,9 @@ public class farm_detail extends AppCompatActivity {
         private final String crop;
         private final String buildTime;
 
-        public FarmPoint(String name, String area, String crop, String buildTime) {
-            this.name = name;
+        final int id;
+        public FarmPoint(int id,String name, String area, String crop, String buildTime) {
+            this.id = id; this.name = name;
             this.area = area;
             this.crop = crop;
             this.buildTime = buildTime;

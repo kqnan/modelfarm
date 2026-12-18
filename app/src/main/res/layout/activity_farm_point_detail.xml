@@ -63,7 +63,7 @@
                                 android:id="@+id/tv_point_name"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="A区大棚"
+                                android:text="—"
                                 android:textSize="20sp"
                                 android:textStyle="bold" />
 
@@ -71,7 +71,7 @@
                                 android:id="@+id/tv_area"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="面积：200平方米"
+                                android:text="—"
                                 android:textSize="14sp"
                                 android:textColor="#666666"
                                 android:layout_marginTop="4dp" />
@@ -96,7 +96,7 @@
                                 android:id="@+id/tv_crop"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="种植作物：番茄"
+                                android:text="—"
                                 android:textSize="14sp"
                                 android:textColor="#4CAF50" />
 
@@ -112,7 +112,7 @@
                                 android:id="@+id/tv_time"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="建成时间：2023年3月"
+                                android:text="—"
                                 android:textSize="14sp"
                                 android:textColor="#666666" />
 
@@ -160,7 +160,7 @@
                                 android:id="@+id/tv_total_devices"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="5"
+                                android:text="—"
                                 android:textSize="20sp"
                                 android:textStyle="bold"
                                 android:textColor="#4CAF50" />
@@ -185,7 +185,7 @@
                                 android:id="@+id/tv_online_devices"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="4"
+                                android:text="—"
                                 android:textSize="20sp"
                                 android:textStyle="bold"
                                 android:textColor="#2196F3" />
@@ -210,7 +210,7 @@
                                 android:id="@+id/tv_offline_devices"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="1"
+                                android:text="—"
                                 android:textSize="20sp"
                                 android:textStyle="bold"
                                 android:textColor="#F44336" />

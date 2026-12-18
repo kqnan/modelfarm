@@ -18,7 +18,8 @@ data class Device(
     val properties: Map<String, Any>?,
     val createdAt: String,
     val updatedAt: String,
-    val deletedAt: String?
+    val deletedAt: String?,
+    val streamId: String? = null
 ) {
     /**
      * 获取设备状态文本
@@ -61,9 +62,9 @@ data class Device(
      */
     fun getDisplayValue(): String {
         return when (type) {
-            1 -> if (url != null && url.isNotEmpty()) "已连接" else "无信号"
-            2 -> if (status == 1) "正常" else "无数据"
-            3 -> if (status == 1) "运行中" else "停止"
+            1 -> if (status != 1) "不可用" else if (!url.isNullOrBlank() || !pushName.isNullOrBlank()) "查看直播" else "未配置"
+            2 -> if (status == 1) "查看数据" else "离线"
+            3 -> getStatusText()
             else -> "未知"
         }
     }

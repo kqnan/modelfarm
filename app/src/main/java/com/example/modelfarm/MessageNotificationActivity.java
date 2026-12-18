@@ -89,8 +89,9 @@ public class MessageNotificationActivity extends AppCompatActivity {
             public void onResponse(Call<ApiResponse<List<Notification>>> call, Response<ApiResponse<List<Notification>>> response) {
                 runOnUiThread(() -> {
                     notificationList.clear();
+                    tvEmptyState.setText("通知读取失败");
                     if (response.isSuccessful() && response.body() != null && response.body().getCode() == 200) {
-                        notificationList.addAll(response.body().getData());
+                        if(response.body().getData()!=null) { notificationList.addAll(response.body().getData()); tvEmptyState.setText("暂无通知消息"); }
                     } else {
                         Toast.makeText(MessageNotificationActivity.this, "获取通知数据失败: " + (response.body()!=null?response.body().getMessage():"接口异常"), Toast.LENGTH_LONG).show();
                     }
@@ -103,6 +104,7 @@ public class MessageNotificationActivity extends AppCompatActivity {
                 runOnUiThread(() -> {
                     Toast.makeText(MessageNotificationActivity.this, "获取通知数据失败: 网络异常", Toast.LENGTH_LONG).show();
                     notificationList.clear();
+                    tvEmptyState.setText("通知读取失败");
                     adapter.notifyDataSetChanged();
                     updateEmptyState();
                 });
@@ -112,10 +114,12 @@ public class MessageNotificationActivity extends AppCompatActivity {
 
     private void updateEmptyState() {
         if (notificationList.isEmpty()) {
+            findViewById(R.id.emptyState).setVisibility(View.VISIBLE);
             tvEmptyState.setVisibility(View.VISIBLE);
             rvNotifications.setVisibility(View.GONE);
             btnMarkAllRead.setVisibility(View.GONE);
         } else {
+            findViewById(R.id.emptyState).setVisibility(View.GONE);
             tvEmptyState.setVisibility(View.GONE);
             rvNotifications.setVisibility(View.VISIBLE);
             btnMarkAllRead.setVisibility(View.VISIBLE);
@@ -139,11 +143,6 @@ public class MessageNotificationActivity extends AppCompatActivity {
     }
 
     private void markAllAsRead() {
-        // 已读处理应通过后台接口，如PUT /notification/readAll，原有本地setRead无效，直接请求后台并刷新列表（如有需求可添加请求）。
-        // 示例：调用notificationApi.markAllAsRead();
-        // 示例后刷新loadNotificationData();
-        // 当前先清空列表UI相关已读操作。
-        adapter.notifyDataSetChanged();
-        btnMarkAllRead.setVisibility(View.GONE);
+        PageData.markRead(this,btnMarkAllRead,this::loadNotificationData);
     }
 }

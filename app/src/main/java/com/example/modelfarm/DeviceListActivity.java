@@ -78,23 +78,12 @@ public class DeviceListActivity extends AppCompatActivity {
         });
         rvDeviceList.setLayoutManager(new LinearLayoutManager(this));
         rvDeviceList.setAdapter(adapter);
-        loadDevices();
+
     }
 
     private void handleCameraDeviceClick(Device device) {
-        String pushName = device.getPushName();
-        if (TextUtils.isEmpty(pushName)) {
-            Toast.makeText(this, "该摄像头缺少推流名称，无法打开直播", Toast.LENGTH_LONG).show();
-            return;
-        }
-
-        Intent intent = new Intent(DeviceListActivity.this, LiveStreamActivity.class);
+        Intent intent = new Intent(this, LiveStreamActivity.class);
         intent.putExtra("device_id", device.getId());
-        intent.putExtra("device_name", device.getName());
-        intent.putExtra("push_name", pushName);
-        if (!TextUtils.isEmpty(device.getUrl())) {
-            intent.putExtra("stream_url", device.getUrl());
-        }
         startActivity(intent);
     }
 
@@ -107,23 +96,15 @@ public class DeviceListActivity extends AppCompatActivity {
         startActivity(intent);
     }
 
-    private void loadDevices() {
-        DeviceApiService api = RetrofitClient.create(this, DeviceApiService.class);
-        api.getDeviceList(1, 100, null, null, null, null).enqueue(new Callback<ApiResponse<PageResponse<Device>>>() {
-            @Override
-            public void onResponse(Call<ApiResponse<PageResponse<Device>>> call, Response<ApiResponse<PageResponse<Device>>> response) {
-                if (response.isSuccessful() && response.body() != null && response.body().getCode() == 200 && response.body().getData() != null) {
-                    deviceList.clear();
-                    deviceList.addAll(response.body().getData().getRecords());
-                    adapter.notifyDataSetChanged();
-                }
-                updateEmptyState();
-            }
-
-            @Override
-            public void onFailure(Call<ApiResponse<PageResponse<Device>>> call, Throwable t) {
-                updateEmptyState();
-            }
+    @Override protected void onResume() {
+        super.onResume();
+        tvEmptyState.setText("正在读取设备…");
+        PageData.devices(this, devices -> {
+            deviceList.clear();
+            if(devices!=null) deviceList.addAll(devices);
+            tvEmptyState.setText(devices==null ? "设备读取失败，请重试" : "暂无设备");
+            adapter.notifyDataSetChanged();
+            updateEmptyState();
         });
     }
 

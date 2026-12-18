@@ -70,7 +70,7 @@
                             android:layout_weight="1"
                             android:layout_marginStart="4dp"
                             android:layout_marginEnd="4dp"
-                            android:text="本周" />
+                            android:text="近七天" />
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btn_month"
@@ -125,7 +125,7 @@
                                 android:id="@+id/tv_total_farms"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="3"
+                                android:text="—"
                                 android:textSize="24sp"
                                 android:textStyle="bold"
                                 android:textColor="#4CAF50" />
@@ -150,7 +150,7 @@
                                 android:id="@+id/tv_total_devices"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="15"
+                                android:text="—"
                                 android:textSize="24sp"
                                 android:textStyle="bold"
                                 android:textColor="#2196F3" />
@@ -175,7 +175,7 @@
                                 android:id="@+id/tv_online_devices"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="12"
+                                android:text="—"
                                 android:textSize="24sp"
                                 android:textStyle="bold"
                                 android:textColor="#FF9800" />
@@ -208,7 +208,7 @@
                                 android:id="@+id/tv_avg_temperature"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="25.2°C"
+                                android:text="—"
                                 android:textSize="20sp"
                                 android:textStyle="bold"
                                 android:textColor="#FF5722" />
@@ -233,7 +233,7 @@
                                 android:id="@+id/tv_avg_humidity"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="65.8%"
+                                android:text="—"
                                 android:textSize="20sp"
                                 android:textStyle="bold"
                                 android:textColor="#2196F3" />
@@ -258,7 +258,7 @@
                                 android:id="@+id/tv_energy_consumption"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="2.3kW"
+                                android:text="—"
                                 android:textSize="20sp"
                                 android:textStyle="bold"
                                 android:textColor="#9C27B0" />
@@ -302,7 +302,7 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="200dp"
-                        android:text="环境数据趋势图表\n\n温度: 25°C → 26°C → 24°C\n湿度: 65% → 68% → 62%\n光照: 800Lux → 850Lux → 780Lux\n\n(可集成MPAndroidChart等图表库)"
+                        android:id="@+id/data_analysis_enhanced_field_1" android:text="—"
                         android:textAlignment="center"
                         android:gravity="center"
                         android:textColor="#666666"
@@ -378,7 +378,7 @@
                                 android:id="@+id/tv_high_alerts"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="2"
+                                android:text="—"
                                 android:textSize="20sp"
                                 android:textStyle="bold"
                                 android:textColor="#F44336" />
@@ -403,7 +403,7 @@
                                 android:id="@+id/tv_medium_alerts"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="5"
+                                android:text="—"
                                 android:textSize="20sp"
                                 android:textStyle="bold"
                                 android:textColor="#FF9800" />
@@ -428,7 +428,7 @@
                                 android:id="@+id/tv_low_alerts"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="8"
+                                android:text="—"
                                 android:textSize="20sp"
                                 android:textStyle="bold"
                                 android:textColor="#4CAF50" />

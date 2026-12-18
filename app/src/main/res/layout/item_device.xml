@@ -35,7 +35,7 @@
                 android:id="@+id/tv_device_name"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="设备名称"
+                android:text="—"
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
@@ -43,7 +43,7 @@
                 android:id="@+id/tv_device_status"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="状态"
+                android:text="—"
                 android:textSize="12sp"
                 android:layout_marginTop="2dp" />
 
@@ -59,7 +59,7 @@
                 android:id="@+id/tv_device_value"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="数值"
+                android:text="—"
                 android:textSize="16sp"
                 android:textStyle="bold"
                 android:textColor="#2196F3" />

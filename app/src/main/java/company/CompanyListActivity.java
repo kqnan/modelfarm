@@ -1,5 +1,12 @@
 package company;
 
+import com.example.modelfarm.network.RetrofitClient;
+import com.example.modelfarm.network.models.ApiResponse;
+import com.example.modelfarm.network.models.Enterprise;
+import com.example.modelfarm.network.services.EnterpriseApiService;
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
@@ -62,8 +69,9 @@ public class CompanyListActivity extends AppCompatActivity {
         setContentView(R.layout.activity_company_list);
 
         initViews();
+        findViewById(R.id.openMonitor).setOnClickListener(v ->
+            startActivity(new Intent(this, com.example.modelfarm.monitor.MonitorActivity.class)));
         setupRecyclerView();
-        loadCompanyData();
         setupClickListeners();
     }
 
@@ -94,21 +102,52 @@ public class CompanyListActivity extends AppCompatActivity {
         rvCompanyList.setAdapter(adapter);
     }
 
+    private Call<ApiResponse<Enterprise>> pending;
+
     private void loadCompanyData() {
-        // 模拟加载企业数据
+        if (pending != null) pending.cancel();
         companyList.clear();
-        
-        // 模拟已加入的企业
-        companyList.add(new Company("绿农生态科技股份有限公司", "已加入", true));
-        companyList.add(new Company("智慧农业科技有限公司", "已加入", true));
-        
-        if (companyList.isEmpty()) {
-            showNoCompanyState();
-        } else {
-            showCompanyListState();
-        }
-        
         adapter.notifyDataSetChanged();
+        tvTitle.setText("当前企业");
+        tvSubtitle.setText("正在读取企业信息…");
+        tvSubtitle.setOnClickListener(null);
+        findViewById(R.id.openMonitor).setVisibility(View.GONE);
+        if (AuthManager.getInstance(this).getEnterpriseId() == 0) {
+            showNoCompanyState();
+            return;
+        }
+        pending = RetrofitClient.create(this, EnterpriseApiService.class).getEnterprise();
+        pending.enqueue(new Callback<ApiResponse<Enterprise>>() {
+            @Override public void onResponse(Call<ApiResponse<Enterprise>> call, Response<ApiResponse<Enterprise>> r) {
+                if (call != pending || isFinishing() || isDestroyed()) return;
+                ApiResponse<Enterprise> body = r.body();
+                if (r.code() == 401 || (body != null && body.getCode() == 401)) {
+                    btnLogout.performClick();
+                    return;
+                }
+                if (body == null || body.getCode() != 200 || body.getData() == null) {
+                    showRetry();
+                    return;
+                }
+                companyList.add(new Company(body.getData().getName(), "已加入", true));
+                showCompanyListState();
+                findViewById(R.id.openMonitor).setVisibility(View.VISIBLE);
+                adapter.notifyDataSetChanged();
+            }
+            @Override public void onFailure(Call<ApiResponse<Enterprise>> call, Throwable t) {
+                if (call == pending && !call.isCanceled() && !isDestroyed()) showRetry();
+            }
+        });
+    }
+
+    private void showRetry() {
+        tvSubtitle.setText("企业信息加载失败，点此重试");
+        tvSubtitle.setOnClickListener(v -> loadCompanyData());
+    }
+
+    @Override protected void onDestroy() {
+        if (pending != null) pending.cancel();
+        super.onDestroy();
     }
 
     private void showNoCompanyState() {
@@ -121,7 +160,7 @@ public class CompanyListActivity extends AppCompatActivity {
 
     private void showCompanyListState() {
         tvTitle.setText("已入企业");
-        tvSubtitle.setText("请选择您要进入的企业");
+        tvSubtitle.setText("点击鸡舍监控查看直播，或选择企业进入控制台");
         ivBuilding.setVisibility(View.GONE);
         rvCompanyList.setVisibility(View.VISIBLE);
         cardNoCompany.setVisibility(View.GONE);
@@ -161,7 +200,7 @@ public class CompanyListActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
         // 页面恢复时重新加载数据
-        loadCompanyData();
+        if (!isFinishing()) loadCompanyData();
     }
 
     /**

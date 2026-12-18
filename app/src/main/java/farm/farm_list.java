@@ -199,9 +199,11 @@ public class farm_list extends AppCompatActivity {
                     farmList.clear();
                     if (response.isSuccessful() && response.body() != null && response.body().getCode() == 200) {
                         List<EnterpriseFarm> apiList = response.body().getData();
-                        for (EnterpriseFarm apiFarm : apiList) {
-                            farmList.add(convertApiFarmToLocal(apiFarm));
-                        }
+                        if(apiList!=null) com.example.modelfarm.PageData.farms(farm_list.this,apiList,userIdToName,rows -> {
+                            farmList.clear();
+                            farmList.addAll(rows);
+                            farmAdapter.notifyDataSetChanged();
+                        });
                     } else {
                         Toast.makeText(farm_list.this, "获取农场数据失败: " + (response.body()!=null?response.body().getMessage():"接口异常"), Toast.LENGTH_LONG).show();
                     }
@@ -222,42 +224,6 @@ public class farm_list extends AppCompatActivity {
     /**
      * 将API农场数据适配为本地Farm（适配你的原UI模型）
      */
-    private Farm convertApiFarmToLocal(com.example.modelfarm.network.models.EnterpriseFarm apiFarm) {
-        String area = "-";
-        String type = getFarmTypeDisplay(1);
-        String status = getFarmStatusDisplay(1);
-        String supervisor = userIdToName.containsKey(apiFarm.getSupervisorId()) ? userIdToName.get(apiFarm.getSupervisorId()) : "-";
-        return new Farm(
-            apiFarm.getId(),
-            apiFarm.getName(),
-            apiFarm.getAddress(),
-            area,
-            "负责人: " + supervisor,
-            type,
-            status,
-            "--",
-            "--"
-        );
-    }
-    
-    private String getFarmTypeDisplay(int type) {
-        switch (type) {
-            case 1: return "养殖场";
-            case 2: return "种植园";
-            case 3: return "混合农场";
-            default: return "未知";
-        }
-    }
-    
-    private String getFarmStatusDisplay(int status) {
-        switch (status) {
-            case 1: return "正常运营";
-            case 0: return "暂停运营";
-            case -1: return "已关闭";
-            default: return "未知状态";
-        }
-    }
-
     // 农场数据模型
     public static class Farm {
         private final int id;

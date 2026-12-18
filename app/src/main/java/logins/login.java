@@ -258,20 +258,14 @@ public class login extends AppCompatActivity {
                 runOnUiThread(() -> {
                     showLoadingState(false);
                     if (response.isSuccessful() && response.body() != null && response.body().getCode() == 200) {
-                        showSuccessMessage("登录成功，欢迎使用智慧养殖系统");
-                        // 保存 token、userId 信息
                         LoginResponse loginData = response.body().getData();
-                        if (loginData != null) {
-                            // 统一走 AuthManager，供拦截器自动携带 satoken
-                            AuthManager.getInstance(login.this).saveLoginInfo(loginData);
-                            // 兼容保留本地偏好（可选）
-                            SharedPreferences.Editor editor = preferences.edit();
-
-                            editor.putString("auth_token", loginData.getSatoken().getTokenValue());
-                            editor.putInt("current_user_id", loginData.getUserId());
-                            editor.putInt("enterprise_id", loginData.getEnterpriseId());
-                            editor.apply();
+                        if (loginData == null || loginData.getSatoken() == null ||
+                                android.text.TextUtils.isEmpty(loginData.getSatoken().getTokenValue())) {
+                            showErrorWithAnimation("登录凭证缺失，请重试");
+                            return;
                         }
+                        AuthManager.getInstance(login.this).saveLoginInfo(loginData);
+                        showSuccessMessage("登录成功，欢迎使用智慧养殖系统");
                         saveCredentials(phone);
                         // 进入主界面
                         new android.os.Handler().postDelayed(() -> {
@@ -291,16 +285,6 @@ public class login extends AppCompatActivity {
                 });
             }
         });
-    }
-
-    /**
-     * 验证登录信息
-     */
-    private boolean validateLogin(String phone, String password) {
-        // 模拟用户数据验证
-        return (phone.equals("13800138000") && password.equals("123456")) ||
-               (phone.equals("admin") && password.equals("admin123")) ||
-               (phone.equals("farmer") && password.equals("farmer123"));
     }
 
     /**

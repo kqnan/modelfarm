@@ -39,7 +39,7 @@
                     android:id="@+id/tv_farm_name"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="农场名称"
+                    android:text="—"
                     android:textSize="16sp"
                     android:textStyle="bold" />
 
@@ -47,7 +47,7 @@
                     android:id="@+id/tv_farm_location"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="农场位置"
+                    android:text="—"
                     android:textSize="14sp"
                     android:textColor="#666666"
                     android:layout_marginTop="2dp" />
@@ -88,7 +88,7 @@
                     android:id="@+id/tv_farm_area"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="面积"
+                    android:text="—"
                     android:textSize="12sp"
                     android:textColor="#4CAF50" />
 
@@ -96,7 +96,7 @@
                     android:id="@+id/tv_farm_type"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="类型"
+                    android:text="—"
                     android:textSize="10sp"
                     android:textColor="#666666" />
 
@@ -112,7 +112,7 @@
                     android:id="@+id/tv_farm_temperature"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="温度"
+                    android:text="—"
                     android:textSize="12sp"
                     android:textColor="#FF9800" />
 
@@ -120,7 +120,7 @@
                     android:id="@+id/tv_farm_humidity"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="湿度"
+                    android:text="—"
                     android:textSize="10sp"
                     android:textColor="#2196F3" />
 
@@ -136,7 +136,7 @@
                     android:id="@+id/tv_farm_status"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="状态"
+                    android:text="—"
                     android:textSize="12sp"
                     android:textColor="#4CAF50" />
 
@@ -144,7 +144,7 @@
                     android:id="@+id/tv_farm_description"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="描述"
+                    android:text="—"
                     android:textSize="10sp"
                     android:textColor="#666666" />
 
